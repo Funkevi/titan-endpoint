@@ -101,7 +101,7 @@ TITAN workflow:
 
 ## Architecture
 
-**[Open the interactive diagram](https://htmlpreview.github.io/?https://github.com/NIKHIL867-M/TITAN-APPLICATION/blob/main/docs/architecture.html)**: click any component to light up its data flow and see what it does, how, and where it lives in the repo (the file is `docs/architecture.html`; open it locally if the preview does not load).
+**[Open the interactive diagram](https://htmlpreview.github.io/?https://github.com/Funkevi/titan-endpoint/blob/main/docs/architecture.html)**: click any component to light up its data flow and see what it does, how, and where it lives in the repo (the file is `docs/architecture.html`; open it locally if the preview does not load).
 
 ![Interactive architecture diagram](docs/screenshots/architecture_interactive.png)
 
@@ -273,6 +273,18 @@ A further 25 attack techniques, chosen after the rules were written and run once
 - [`docs/proof/simulation_detections.txt`](docs/proof/simulation_detections.txt): the summary and every detected test
 - [`docs/screenshots/`](docs/screenshots/): the dashboard
 
+### Automated test suite
+
+The rule engine and watcher (`CUSTOM RULE/`) ship with **311 automated tests across 26 files**. They cover rule validation, approval and deletion, fail-closed API authentication, safety guards on response actions (no isolating the host by mistake, no killing a reused PID), evidence retention, memory bounds, the 1,644 known rules and the OpenCTI bridge (against a fake OpenCTI server).
+
+```bash
+cd "CUSTOM RULE"
+pip install -r requirements.txt
+python -m pytest -q tests
+```
+
+On a fresh clone on Windows 11 with Python 3.13, **306 of 311 pass**. Of the 5 that fail, three exercise the AI rule wizard and need a valid Groq API key in `.env`. The other two depend on the local machine's configuration and run order: one of them passes when run on its own.
+
 TITAN is a **complement to Windows Defender, not a replacement**: Defender recognises known threats, TITAN records and explains behaviour across five sensors.
 
 ---
@@ -406,6 +418,13 @@ TITAN ENDPOINT/
 
 ## Contributors
 
-- **MNH. Santosh**: design, development and testing
+TITAN Endpoint was built as a capstone project in the Department of Computer Science and Engineering, PES University, Bengaluru (August to December 2026), by four equal contributors:
+
+- **Aiyaan Mohapatra**
+- **Vishnu Mishra**
+- **M. N. H. Santosh**
+- **Chaitanya Gera**
+
+Supervised by **Dr. Swetha P**.
 
 Third-party licences are listed in [`release/THIRD-PARTY-LICENSES.txt`](release/THIRD-PARTY-LICENSES.txt). Sigma rules are under the Detection Rule License; Wazuh rules keep their original notice.
