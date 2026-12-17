@@ -1,0 +1,92 @@
+﻿{
+    "schemaVersion":  2,
+    "generatedAtUtc":  "2026-12-12T10:13:44Z",
+    "generatedBy":  "Generate-RuntimeManifest.ps1 (automated -- FORU.TXT section 3, replaces manual Get-FileHash)",
+    "pathsAreRelativeTo":  "TITAN root (the directory containing this file)",
+    "components":  [
+                       {
+                           "id":  "Process",
+                           "displayName":  "Process",
+                           "exePath":  "PROCESS ENDPOINT\\titan_fixed\\out\\build\\release-manifest\\bin\\titan_process.exe",
+                           "sha256":  "D7275CE8363A32EE8AE4CF9CFC12B2D2A5B85C8DAA27DAD55E20DD35D8C2791E",
+                           "version":  "release-manifest-2026-12-12-all-endpoints-hardened",
+                           "requiresElevation":  true,
+                           "commandArguments":  "",
+                           "workingDirectory":  "PROCESS ENDPOINT\\titan_fixed\\out\\build\\release-manifest\\bin",
+                           "logDirectory":  "PROCESS ENDPOINT\\titan_fixed\\out\\build\\release-manifest\\bin\\logs",
+                           "controlChannelName":  "\\\\.\\pipe\\TitanEndpoint_Process_Control",
+                           "controlChannelImplemented":  true,
+                           "healthTimeoutSeconds":  45
+                       },
+                       {
+                           "id":  "Network",
+                           "displayName":  "Network",
+                           "exePath":  "NETOWRK ENDPOINT\\out\\build\\release-manifest\\titan.exe",
+                           "sha256":  "DADD973B10A78C087FCB007400363DB0DE14E9E8C0C2715FE51E9266009B4199",
+                           "version":  "release-manifest-2026-12-12-all-endpoints-hardened",
+                           "requiresElevation":  true,
+                           "commandArguments":  "",
+                           "workingDirectory":  "NETOWRK ENDPOINT\\out\\build\\release-manifest",
+                           "logDirectory":  "NETOWRK ENDPOINT\\out\\build\\release-manifest\\logs",
+                           "controlChannelName":  "\\\\.\\pipe\\TitanEndpoint_Network_Control",
+                           "controlChannelImplemented":  true,
+                           "healthTimeoutSeconds":  45
+                       },
+                       {
+                           "id":  "Application",
+                           "displayName":  "Applications",
+                           "exePath":  "APP\\out\\build\\release-manifest\\bin\\application_endpoint.exe",
+                           "sha256":  "EEC8F695A349D04AA921BDAB2A8BE9565515EA20704C018B32CD7FAAB5CFED54",
+                           "version":  "release-manifest-2026-12-12-all-endpoints-hardened",
+                           "requiresElevation":  true,
+                           "commandArguments":  "",
+                           "workingDirectory":  "APP\\out\\build\\release-manifest\\bin",
+                           "logDirectory":  "APP\\out\\build\\release-manifest\\bin\\logs",
+                           "controlChannelName":  "\\\\.\\pipe\\TitanEndpoint_Application_Control",
+                           "controlChannelImplemented":  true,
+                           "healthTimeoutSeconds":  45
+                       },
+                       {
+                           "id":  "File",
+                           "displayName":  "Files",
+                           "exePath":  "FILEEE\\out\\build\\release-manifest\\bin\\Release\\file_test.exe",
+                           "sha256":  "20BF768FAC995D20CD12F25F15F9A4AB5F17896783B5D4E8DE84258CDC5E1596",
+                           "version":  "release-manifest-2026-12-12-all-endpoints-hardened",
+                           "requiresElevation":  true,
+                           "commandArguments":  "",
+                           "workingDirectory":  "FILEEE\\out\\build\\release-manifest\\bin\\Release",
+                           "logDirectory":  "FILEEE\\out\\build\\release-manifest\\bin\\Release\\logs",
+                           "controlChannelName":  "\\\\.\\pipe\\TitanEndpoint_File_Control",
+                           "controlChannelImplemented":  true,
+                           "healthTimeoutSeconds":  45
+                       },
+                       {
+                           "id":  "Port",
+                           "displayName":  "Port / USB",
+                           "exePath":  "PORT ENDPOINT\\out\\build\\release-manifest\\bin\\usb_test.exe",
+                           "sha256":  "F526D703823FCA423C8BD82CBACE8A520931DBA4FEA49F078B5FA5FE349148E9",
+                           "version":  "release-manifest-2026-12-12-all-endpoints-hardened",
+                           "requiresElevation":  true,
+                           "commandArguments":  "",
+                           "workingDirectory":  "PORT ENDPOINT\\out\\build\\release-manifest\\bin",
+                           "logDirectory":  "C:\\ProgramData\\TitanUSB\\logs",
+                           "controlChannelName":  "\\\\.\\pipe\\TitanEndpoint_Port_Control",
+                           "controlChannelImplemented":  true,
+                           "healthTimeoutSeconds":  45
+                       },
+                       {
+                           "id":  "Correlator",
+                           "displayName":  "Correlator",
+                           "exePath":  "CORRELATOR\\out\\build\\release-manifest\\bin\\correlator.exe",
+                           "sha256":  "E1E0300BE6C3520FAB268929629F7B4749FC314DA17F53A5FF0E7A549C7E615A",
+                           "version":  "release-manifest-2026-12-12-all-endpoints-hardened",
+                           "requiresElevation":  false,
+                           "commandArguments":  "",
+                           "workingDirectory":  "CORRELATOR\\out\\build\\release-manifest\\bin",
+                           "logDirectory":  "CORRELATOR\\out\\build\\release-manifest\\bin\\logs",
+                           "controlChannelName":  "\\\\.\\pipe\\TitanEndpoint_Correlator_Control",
+                           "controlChannelImplemented":  true,
+                           "healthTimeoutSeconds":  45
+                       }
+                   ]
+}

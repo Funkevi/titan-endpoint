@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-12T11:20:45.6152364+00:00",
+  "global_budget_bytes": 5368709120,
+  "effective_native_budget_bytes": 5368709120,
+  "available_free_bytes": 56871456768,
+  "minimum_free_space_reserve_bytes": 1073741824,
+  "pressure_limited": false,
+  "evidence_policy": "CUSTOM RULE evidence uses its independent severity/age/file/byte retention policy; native allocations never delete that evidence store.",
+  "endpoints": [
+    {
+      "endpoint": "Process",
+      "budget_bytes": 1073741824,
+      "state": "Applied",
+      "detail": "Native pack limit 11."
+    },
+    {
+      "endpoint": "Network",
+      "budget_bytes": 1879048192,
+      "state": "Applied",
+      "detail": "Already active for this native session."
+    },
+    {
+      "endpoint": "Application",
+      "budget_bytes": 536870912,
+      "state": "Applied",
+      "detail": "Already active for this native session."
+    },
+    {
+      "endpoint": "File",
+      "budget_bytes": 805306368,
+      "state": "Applied",
+      "detail": "Already active for this native session."
+    },
+    {
+      "endpoint": "Port",
+      "budget_bytes": 268435456,
+      "state": "Applied",
+      "detail": "Already active for this native session."
+    },
+    {
+      "endpoint": "Correlator",
+      "budget_bytes": 805306368,
+      "state": "Applied",
+      "detail": "Already active for this native session."
+    }
+  ]
+}

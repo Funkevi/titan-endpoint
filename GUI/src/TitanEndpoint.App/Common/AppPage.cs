@@ -1,0 +1,22 @@
+namespace TitanEndpoint.App.Common;
+
+public enum AppPage
+{
+    Overview,
+    Process,
+    Network,
+    Applications,
+    Files,
+    PortUsb,
+    Correlation,
+    CorrelationGraph,
+    IncidentGraph,
+    FlaggedIncidents,
+    StixExport,
+    CustomRules,
+    Alerts,
+    UnifiedLogs,
+    LogSearch,
+    SystemHealth,
+    Settings
+}
