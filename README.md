@@ -364,7 +364,7 @@ The governor **never reduces what is monitored**, only how much evidence is reta
 - **SmartScreen:** the programs are not code-signed, so Windows may warn on first run. Choose **More info**, then **Run anyway**.
 - **Responses** such as blocking or killing a process are in dry-run mode by default.
 
-The package was tested on Windows 11 without Npcap: the other four sensors, the correlator, the rule service and the watcher all started from **Start All** and stopped from **Stop All**. The Network sensor was not part of that test.
+The package was tested on Windows 11 without Npcap: the other four sensors, the correlator and the rule service ran from **Start All**, and **Stop All** left nothing running. The alert watcher had only just started when that test ended, so live alerts from the package were not checked. The Network sensor was not tested.
 
 ---
 
