@@ -553,3 +553,24 @@ def test_titan_com_hijack_rule(tmp_path):
     cmd = r'reg add "HKCU\Software\Classes\CLSID\{0000-1}\InprocServer32" /ve /d C:\x\a.dll /f'
     assert "titan:titan-proc-com-hijack-inprocserver" in {r.rule_id for r, _ in eng.match(proc_event(r"C:\Windows\System32\reg.exe", cmd))}
     assert [r for r, _ in eng.match(proc_event(r"C:\Windows\System32\reg.exe", r"reg add HKCU\Software\MyApp /v a /d 1")) if r.pack == "titan"] == []
+
+
+@pytest.mark.parametrize("pauses,expected_disabled", [(1, 0), (2, 0), (3, 1)])
+def test_one_pause_while_loading_does_not_switch_a_rule_off(tmp_path, monkeypatch, pauses, expected_disabled):
+    """A rule is dropped as too slow only when every timing is slow, not when Windows paused us once."""
+    from knownrules import engine
+
+    rules = [r for r in _titan_pack_engine(tmp_path)._rules_by_id.values()][:1]
+    rules[0].disabled = False
+    clock = {"now": 0.0, "calls": 0}
+
+    def fake_clock():
+        clock["calls"] += 1
+        finished_attempt = clock["calls"] // 2
+        if clock["calls"] % 2 == 0:
+            clock["now"] += 0.050 if finished_attempt <= pauses else 0.0001
+        return clock["now"]
+
+    monkeypatch.setattr(engine.time, "perf_counter", fake_clock)
+    assert len(engine._screen_slow_rules(rules)) == expected_disabled
+    assert rules[0].disabled is bool(expected_disabled)

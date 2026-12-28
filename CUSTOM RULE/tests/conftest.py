@@ -15,7 +15,7 @@ if _PROJECT_ROOT not in sys.path:
 
 
 @pytest.fixture(autouse=True)
-def _set_groq_api_key(monkeypatch):
+def _set_groq_api_key(monkeypatch, tmp_path_factory):
     """Set a dummy GROQ_API_KEY so Settings() doesn't fail during tests."""
     monkeypatch.setenv("GROQ_API_KEY", "test-key-not-real")
     # local_api_auth fails closed by default when GEKKO_API_TOKEN is unset
@@ -23,6 +23,9 @@ def _set_groq_api_key(monkeypatch):
     # the API via TestClient without desktop.py's auto-generated token, so
     # explicitly opt in the same way a real local-dev launch would have to.
     monkeypatch.setenv("GEKKO_ALLOW_UNAUTHENTICATED_LOCAL", "true")
+    # Collectors write bookmarks and collector_status.json here. In the real data folder, that
+    # leftover status would change which rules later tests are allowed to approve.
+    monkeypatch.setenv("WATCHER_DATA_DIR", str(tmp_path_factory.mktemp("watcher-data")))
 
 
 @pytest.fixture

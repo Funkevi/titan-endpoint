@@ -369,15 +369,20 @@ _SYNTHETIC = ("powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand
 
 def _screen_slow_rules(rules: list[m.CompiledRule]) -> list[dict]:
     """Load-time CPU check: time each rule on a long, awkward command line. A rule that needs more
-    than SLOW_RULE_MS there would be a burden on every busy event, so it starts switched off."""
+    than SLOW_RULE_MS there would be a burden on every busy event, so it starts switched off.
+    One slow timing can just mean Windows paused this process, so the best of three counts."""
     out = []
     for r in rules:
         fields = {f for f in m.fields_of(r.predicate) if f != "*"} or {"commandline"}
         view = {f: _SYNTHETIC for f in fields}
         lower = {f: _SYNTHETIC.lower() for f in fields}
-        t0 = time.perf_counter()
-        m.evaluate(r.predicate, view, lower)
-        cost_ms = (time.perf_counter() - t0) * 1000
+        cost_ms = float("inf")
+        for _attempt in range(3):
+            t0 = time.perf_counter()
+            m.evaluate(r.predicate, view, lower)
+            cost_ms = min(cost_ms, (time.perf_counter() - t0) * 1000)
+            if cost_ms <= SLOW_RULE_MS:
+                break
         if cost_ms > SLOW_RULE_MS:
             r.disabled = True
             out.append({"rule_id": r.rule_id, "title": r.title, "avg_ms": round(cost_ms, 2),

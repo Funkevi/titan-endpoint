@@ -276,7 +276,7 @@ A further 25 attack techniques, chosen after the rules were written and run once
 
 ### Automated test suite
 
-The rule engine and watcher (`CUSTOM RULE/`) ship with **311 automated tests across 26 files**. They cover rule validation, approval and deletion, fail-closed API authentication, safety guards on response actions (no isolating the host by mistake, no killing a reused PID), evidence retention, memory bounds, the 1,644 known rules and the OpenCTI bridge (against a fake OpenCTI server).
+The rule engine and watcher (`CUSTOM RULE/`) ship with **316 automated tests across 27 files**. They cover rule validation, approval and deletion, fail-closed API authentication, safety guards on response actions (no isolating the host by mistake, no killing a reused PID), evidence retention, memory bounds, the 1,644 known rules and the OpenCTI bridge (against a fake OpenCTI server).
 
 ```bash
 cd "CUSTOM RULE"
@@ -284,7 +284,7 @@ pip install -r requirements.txt
 python -m pytest -q tests
 ```
 
-On a fresh clone on Windows 11 with Python 3.13, **306 of 311 pass**. Of the 5 that fail, three exercise the AI rule wizard and need a valid Groq API key in `.env`. The other two depend on the local machine's configuration and run order: one of them passes when run on its own.
+On a fresh clone on Windows 11 with Python 3.13, **314 of 316 pass**, with no API key needed. One of the 2 that fail depends on which version of Notepad is installed. The other checks that the AI wizard's shortened prompt is smaller than the full one, and it currently is not. Neither affects detection.
 
 TITAN is a **complement to Windows Defender, not a replacement**: Defender recognises known threats, TITAN records and explains behaviour across five sensors.
 
