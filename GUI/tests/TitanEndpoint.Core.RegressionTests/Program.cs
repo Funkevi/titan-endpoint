@@ -6,6 +6,7 @@ using TitanEndpoint.Core.Health;
 using TitanEndpoint.Core.Manifest;
 using TitanEndpoint.Core.Evidence;
 using TitanEndpoint.Core.Logs;
+using TitanEndpoint.Core.Preflight;
 
 var failures = new List<string>();
 void Check(bool condition, string name)
@@ -70,6 +71,44 @@ try
     definition.ManifestCommandArguments = "--manifest";
     definition.RuntimeCommandArguments = "--runtime";
     Check(definition.ResolveCommandArguments() == "--runtime", "runtime arguments override manifest arguments");
+
+    var fakeSystem32 = Path.Combine(tempRoot, "system32");
+    Directory.CreateDirectory(Path.Combine(fakeSystem32, "drivers"));
+    Directory.CreateDirectory(Path.Combine(fakeSystem32, "Npcap"));
+    await File.WriteAllTextAsync(Path.Combine(fakeSystem32, "drivers", "npcap.sys"), "");
+    Check(!PreflightService.IsNpcapInstalled(fakeSystem32), "Npcap: driver without wpcap.dll is not usable");
+    await File.WriteAllTextAsync(Path.Combine(fakeSystem32, "Npcap", "wpcap.dll"), "");
+    Check(PreflightService.IsNpcapInstalled(fakeSystem32), "Npcap: driver plus wpcap.dll is detected");
+
+    // A package that was moved (or replaced by a newer copy) must not keep using the old folder.
+    const string settingsVariable = "TITAN_ENDPOINT_TEST_SETTINGS_PATH";
+    var previousSettingsPath = Environment.GetEnvironmentVariable(settingsVariable);
+    try
+    {
+        Environment.SetEnvironmentVariable(settingsVariable, Path.Combine(tempRoot, "moved-settings.json"));
+        var oldRoot = Path.Combine(tempRoot, "old-copy");
+        var newRoot = Path.Combine(tempRoot, "new-copy");
+        Directory.CreateDirectory(newRoot);
+        await File.WriteAllTextAsync(Path.Combine(newRoot, "runtime-manifest.json"),
+            "{\"schemaVersion\":2,\"components\":[]}");
+        TitanSettings.CreateDefault(oldRoot).Save();
+        var moved = TitanSettings.LoadOrCreateDefault(newRoot);
+        Check(moved.TitanRootDirectory == newRoot &&
+              moved.CustomRuleDataDirectory == Path.Combine(newRoot, "CUSTOM RULE", "data") &&
+              moved.GetEndpoint(EndpointId.CustomRule).LogDirectory == Path.Combine(newRoot, "CUSTOM RULE", "data"),
+            "moved package: saved folders follow the new TITAN root");
+
+        var custom = TitanSettings.CreateDefault(oldRoot);
+        var chosen = Path.Combine(tempRoot, "chosen-by-user");
+        custom.CustomRuleDataDirectory = chosen;
+        custom.Save();
+        Check(TitanSettings.LoadOrCreateDefault(newRoot).CustomRuleDataDirectory == chosen,
+            "moved package: a folder the user chose outside the root is kept");
+    }
+    finally
+    {
+        Environment.SetEnvironmentVariable(settingsVariable, previousSettingsPath);
+    }
 }
 finally
 {

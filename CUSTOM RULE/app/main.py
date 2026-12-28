@@ -126,7 +126,7 @@ limiter = Limiter(key_func=get_remote_address)
 async def lifespan(app: FastAPI):
     """
     Startup:
-      1. Validate settings (GROQ_API_KEY)
+      1. Validate settings (without a GROQ_API_KEY only the AI rule wizard is off)
       2. Discover models from Groq /models endpoint
     """
     # Step 1: Validate settings
@@ -155,7 +155,12 @@ async def lifespan(app: FastAPI):
         app.state.settings = settings
         app.state.groq_client = create_client(settings.groq_api_key, float(settings.request_timeout_s))
         set_shared_client(app.state.groq_client)
-        logger.info("Settings validated — GROQ_API_KEY is set")
+        if settings.groq_api_key:
+            logger.info("Settings validated — GROQ_API_KEY is set")
+        else:
+            logger.warning(
+                "No GROQ_API_KEY: the AI rule wizard is off. YAML rules, rule packs and detection work."
+            )
         logger.info("Primary model: %s", settings.primary_model)
         logger.info("Fallback model: %s", settings.fallback_model)
         logger.info("Environment: %s", settings.env)
@@ -164,9 +169,6 @@ async def lifespan(app: FastAPI):
             logger.info("Added integrity protection to %d legacy approved rule(s)", migrated)
     except Exception as e:
         logger.critical("STARTUP FAILED — configuration error: %s", e)
-        logger.critical(
-            "Make sure GROQ_API_KEY is set in .env or environment variables"
-        )
         sys.exit(1)
 
     # Step 2: Discover models (non-blocking, never fails startup)
@@ -183,7 +185,7 @@ async def lifespan(app: FastAPI):
             logger.warning("Knowledge index unavailable; using static prompt: %s", exc)
 
     try:
-        models = await discover_models()
+        models = await discover_models() if settings.groq_api_key else []
         if models:
             logger.info("Available Groq models: %s", ", ".join(models[:10]))
             # Check if configured models actually exist

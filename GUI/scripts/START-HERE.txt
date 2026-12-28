@@ -1,0 +1,22 @@
+TITAN Endpoint for Windows 10/11 (64-bit)
+
+1. Extract the whole folder first. Do not run it from inside the zip.
+2. Right-click TitanEndpoint.App.exe and choose "Run as administrator".
+   The sensors read Windows kernel events, which needs administrator rights.
+   The programs are not code-signed, so Windows may show a SmartScreen warning.
+3. Press Start All. The first start can take about two minutes.
+
+Network sensor: install Npcap first from https://npcap.com and tick
+"Install Npcap in WinPcap API-compatible Mode". Without it, TITAN skips the
+Network sensor and starts everything else.
+
+Good to know
+- On first start the Process sensor turns on the Windows policy "Audit Process
+  Creation" so it can read command lines. To opt out, set the environment variable
+  TITAN_PROCESS_AUDIT=0 before starting TITAN.
+- Responses such as blocking or killing a process are in dry-run mode by default.
+- Optional: the AI rule wizard needs your own Groq key. Copy "CUSTOM RULE\.env.example"
+  to "CUSTOM RULE\.env" and put the key there. Detection works without it.
+- Logs stay on this PC, inside this folder and in C:\ProgramData\TitanUSB\logs.
+- To remove TITAN: press Stop All, close it, then delete this folder.
+  Settings are in %LocalAppData%\TitanEndpoint.

@@ -23,8 +23,8 @@ class Settings(BaseSettings):
     """Application settings loaded from environment variables / .env file."""
 
     groq_api_key: str = Field(
-        ...,
-        description="Groq API key — required, never hardcoded, never client-side",
+        default="",
+        description="Groq API key for the AI rule wizard — optional, never hardcoded, never client-side",
     )
     primary_model: str = Field(
         default="openai/gpt-oss-120b",
@@ -133,7 +133,7 @@ class Settings(BaseSettings):
 # ── Lazy singleton ──────────────────────────────────────────────────────
 # NOT instantiated at import time so that importing config.py doesn't
 # crash before a .env file is in place. First call to get_settings()
-# validates everything and raises if GROQ_API_KEY is missing.
+# validates everything. A missing GROQ_API_KEY only switches off the AI rule wizard.
 
 _settings: Settings | None = None
 

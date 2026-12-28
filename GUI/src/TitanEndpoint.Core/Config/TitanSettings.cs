@@ -72,6 +72,7 @@ public sealed class TitanSettings
                 var loaded = JsonSerializer.Deserialize<TitanSettings>(json, SerializerOptions);
                 if (loaded is not null && loaded.Endpoints.Count > 0)
                 {
+                    MoveToRoot(loaded, titanRoot);
                     ApplyRuntimeManifest(loaded, titanRoot);
                     return loaded;
                 }
@@ -85,6 +86,28 @@ public sealed class TitanSettings
         var fresh = CreateDefault(titanRoot);
         ApplyRuntimeManifest(fresh, titanRoot);
         return fresh;
+    }
+
+    /// <summary>Saved settings remember absolute folders. When the package has been moved, or a
+    /// newer copy is started from another folder, point everything that lived under the old root
+    /// at the new one. Folders the user chose outside the TITAN root are left alone.</summary>
+    private static void MoveToRoot(TitanSettings settings, string titanRoot)
+    {
+        var oldRoot = settings.TitanRootDirectory;
+        if (string.Equals(oldRoot, titanRoot, StringComparison.OrdinalIgnoreCase) ||
+            !File.Exists(Path.Combine(titanRoot, "runtime-manifest.json")))
+            return;
+
+        string Moved(string path) =>
+            !string.IsNullOrEmpty(oldRoot) && !string.IsNullOrEmpty(path) &&
+            path.StartsWith(oldRoot.TrimEnd('\\') + '\\', StringComparison.OrdinalIgnoreCase)
+                ? Path.Combine(titanRoot, Path.GetRelativePath(oldRoot, path))
+                : path;
+
+        settings.CustomRuleDataDirectory = Moved(settings.CustomRuleDataDirectory);
+        foreach (var endpoint in settings.Endpoints)
+            endpoint.LogDirectory = Moved(endpoint.LogDirectory);
+        settings.TitanRootDirectory = titanRoot;
     }
 
     /// <summary>
@@ -165,18 +188,22 @@ public sealed class TitanSettings
 
     private static string GuessTitanRoot()
     {
-        // The GUI project lives at <root>\GUI\src\TitanEndpoint.App\bin\... at runtime,
-        // or <root>\GUI\src\TitanEndpoint.App during development. Walk up looking for
-        // the marker file that only exists at the TITAN root.
+        // The dashboard runs either from <root> itself (the packaged release) or from
+        // <root>\GUI\src\TitanEndpoint.App\bin\... (a source build). Walk up from the
+        // program's own folder looking for a file that only exists at the TITAN root.
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "TITAN_MASTER_CONTEXT.md")))
+            if (RootMarkerFiles.Any(marker => File.Exists(Path.Combine(dir.FullName, marker))))
                 return dir.FullName;
             dir = dir.Parent;
         }
-        return @"C:\Users\msant\OneDrive\Desktop\TITAN ENDPOINT";
+
+        // Nothing found: use the program's own folder, never a path from someone else's PC.
+        return Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
     }
+
+    private static readonly string[] RootMarkerFiles = { "runtime-manifest.json", "TITAN_MASTER_CONTEXT.md" };
 
     public static TitanSettings CreateDefault(string titanRoot)
     {

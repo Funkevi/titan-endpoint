@@ -1,12 +1,14 @@
-﻿# TITAN ENDPOINT - Release Checksums
-# Generated: 2026-08-05T06:57:09.4821747Z
+# TITAN ENDPOINT - Release Checksums
+# Generated: 2026-12-28T07:18:11Z
+# The same files are in executables/.
 
-71cfbde529ea1adf07ffc4bd3c4a1d0814cf9f52b28ae8ab829433c8893373c7  GUI\src\TitanEndpoint.App\bin\Release\net8.0-windows\TitanEndpoint.App.exe
-a6e68325cf3fc3332f7a35004a8598cf297e8f7ef00fe94e95d5fe6a4c7ec763  GUI\src\TitanEndpoint.App\bin\Release\net8.0-windows\TitanEndpoint.Core.dll
-d1637cd28dce4e40c20760a656a15d3bcf068751b6b4f2914ebe897c603e66ae  runtime-manifest.json
-e4f3cff8751cbd0801e0d99e0d882f97e4bab21a87f7dee30687887cbecbb557  PROCESS ENDPOINT\titan_fixed\out\build\release-manifest\bin\titan_process.exe
-789dd277ba0880f2bddb52e86c3e0d205f1020da9313be2440530dd958ca1d18  NETOWRK ENDPOINT\out\build\release-manifest\titan.exe
-b2e17a60cb3e82028d09a9044c70ff2e62eaf717909b1e786f2dbd6e6ba12099  APP\out\build\release-manifest\bin\application_endpoint.exe
-b61f0c4fca3fccae96cd5ff72a343c7a8dc5cbe85d3495620f2ca58613437442  FILEEE\out\build\release-manifest\bin\Release\file_test.exe
-2774d867ad7dcda8fda3bc44119f2c1cd9fec11756cdf8788826760eb0b2c349  PORT ENDPOINT\out\build\release-manifest\bin\usb_test.exe
-a6bf1ffb72fab3de91d86ab56ebb1beba1a43858d20eb5065e9bf306c4e64e8b  CORRELATOR\out\build\release-manifest\bin\correlator.exe
+351efd8133bb93df9fa99fd254e593590e7b3dfb2ab4f3f9132584ed9ec87974  GUI\src\TitanEndpoint.App\bin\Release\net8.0-windows\TitanEndpoint.App.exe
+be6a737f42b8bb7b4b9b11f75ca2c96768001bb5f751e2ce3e32267e53b725f1  GUI\src\TitanEndpoint.App\bin\Release\net8.0-windows\TitanEndpoint.App.dll
+d39928a8ba9b1dc28354f6653c46d50037fcf7707fc478d183cc14ed51c034b7  GUI\src\TitanEndpoint.App\bin\Release\net8.0-windows\TitanEndpoint.Core.dll
+37a385a50dc741eb2c0ef72aae7a999cf76ff979f0807bb4a814aebc5268dd0c  runtime-manifest.json
+a659f3d556f46de090b28cd44543390957493de4049ed9796f30b2d2b5d82613  PROCESS ENDPOINT\titan_fixed\out\build\release-manifest\bin\titan_process.exe
+dadd973b10a78c087fcb007400363db0de14e9e8c0c2715fe51e9266009b4199  NETOWRK ENDPOINT\out\build\release-manifest\titan.exe
+976ccdb54aa752d9645d19c4e32a8605759143bf4f178660a2b39936ea1739b2  APP\out\build\release-manifest\bin\application_endpoint.exe
+cf69bd61466bec57189d632b5551fdefa2e79808db98a659018df0fcb5e21143  FILEEE\out\build\release-manifest\bin\Release\file_test.exe
+9d516dac16eb636943ca3b8468c6a8fdbfb3ce09a1ebc47b7f6674d726536419  PORT ENDPOINT\out\build\release-manifest\bin\usb_test.exe
+1d4a4b7aeff68419fb6c6d8235b0db7f0b8a895a5ed322030d83cee62b2e86c0  CORRELATOR\out\build\release-manifest\bin\correlator.exe

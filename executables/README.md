@@ -16,5 +16,6 @@ This folder contains the compiled Release binaries for the TITAN ENDPOINT system
 
 ## Running the Application
 
-Double-click `TitanEndpoint.App.exe` (or run as Administrator) to launch the TITAN ENDPOINT control dashboard.
-The application will automatically detect and manage the endpoint processes according to `runtime-manifest.json`.
+These loose files are for reference and for checking hashes against `runtime-manifest.json`. They need the .NET 8 Desktop Runtime, the Visual C++ runtime and the full folder layout.
+
+To run TITAN, use the complete package from the [Releases page](https://github.com/Funkevi/titan-endpoint/releases/latest) instead.

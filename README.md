@@ -54,8 +54,9 @@ Five independent sensors, one correlator, rule-based and behaviour-based detecti
 - [Built to Stay Light](#built-to-stay-light)
 - [Design Principles](#design-principles)
 - [Methodology](#methodology)
-- [Installation](#installation)
-- [Quickstart](#quickstart)
+- [Download for Windows](#download-for-windows)
+- [Build from Source](#build-from-source)
+- [Quickstart from Source](#quickstart-from-source)
 - [Repository Structure](#repository-structure)
 - [Contributors](#contributors)
 
@@ -350,7 +351,24 @@ The governor **never reduces what is monitored**, only how much evidence is reta
 
 ---
 
-## Installation
+## Download for Windows
+
+**[Download the ready-to-run package](https://github.com/Funkevi/titan-endpoint/releases/latest)** (`TITAN-Endpoint-1.0.0-windows-x64.zip`, 100 MB) for 64-bit Windows 10 or 11. The .NET, Python and Visual C++ files it needs are inside, and so are all 1,644 rules.
+
+1. Extract the whole zip.
+2. Right-click `TitanEndpoint.App.exe` and choose **Run as administrator**. The sensors read Windows kernel events, which needs administrator rights.
+3. Press **Start All**. The first start can take about two minutes.
+
+- **Network sensor:** install [Npcap](https://npcap.com) with "WinPcap API-compatible Mode" ticked. Npcap's licence does not allow bundling it. Without it, TITAN skips the Network sensor and starts everything else.
+- **AI rule wizard (optional):** needs your own Groq key in `CUSTOM RULE/.env`. Detection and YAML rules work without one.
+- **SmartScreen:** the programs are not code-signed, so Windows may warn on first run. Choose **More info**, then **Run anyway**.
+- **Responses** such as blocking or killing a process are in dry-run mode by default.
+
+The package was tested on Windows 11 without Npcap: the other four sensors, the correlator, the rule service and the watcher all started from **Start All** and stopped from **Stop All**. The Network sensor was not part of that test.
+
+---
+
+## Build from Source
 
 **Requirements:** Windows 10/11 · Visual Studio 2022 Build Tools (C++20) · CMake and Ninja · .NET 8 SDK · Python 3.12 · [Npcap](https://npcap.com) · administrator rights for the sensors.
 
@@ -369,11 +387,15 @@ pip install -r requirements.txt
 copy .env.example .env      # optional: add your own key for the AI rule wizard
 ```
 
-Prebuilt programs and their checksums are in `executables/` and `release/`.
+The built programs and their checksums are also in `executables/` and `release/`. To make the Windows package yourself, build the native components into `out/build/release-manifest`, then run:
+
+```powershell
+GUI\scripts\Build-PortablePackage.ps1 -OutputDirectory D:\titan-dist -Version 1.0.0
+```
 
 ---
 
-## Quickstart
+## Quickstart from Source
 
 1. Generate the runtime manifest: `GUI/scripts/Generate-RuntimeManifest.ps1 -TitanRoot <repo folder>`
 2. Launch the dashboard (`TitanEndpoint.App.exe`) as administrator.

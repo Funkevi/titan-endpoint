@@ -395,6 +395,14 @@ public sealed class MainViewModel : ViewModelBase
             }
         }
 
+        if (id == EndpointId.Network && !PreflightService.IsNpcapInstalled())
+        {
+            row.Status = "Skipped — Npcap is not installed";
+            row.DetailText = "Everything else still starts. To add network monitoring, install Npcap from " +
+                             "https://npcap.com with \"WinPcap API-compatible Mode\" ticked.";
+            return;
+        }
+
         var state = App.Fleet.Get(id);
         var requestedAtUtc = DateTime.UtcNow;
 
@@ -562,6 +570,9 @@ public sealed class MainViewModel : ViewModelBase
         var failures = new List<string>();
         foreach (var id in CoreFive)
         {
+            // Network cannot run without Npcap; do not hold back the other sensors' evidence for it.
+            if (id == EndpointId.Network && !PreflightService.IsNpcapInstalled()) continue;
+
             var state = App.Fleet.Get(id);
             state.RefreshProcessState();
             var health = state.Tailer.LastHealth;

@@ -4,7 +4,12 @@ __pycache__/
 .venv/
 venv/
 .env
-data/
+data/*
+!data/rule_packs/
+data/rule_packs/*
+!data/rule_packs/sigma/
+!data/rule_packs/titan/
+!data/rule_packs/wazuh/
 *.egg-info/
 dist/
 build/

@@ -16,6 +16,7 @@ __pycache__/
 
 # Logs and runtime data (evidence, not source)
 logs/
+!GUI/src/TitanEndpoint.Core/Logs/
 data/secrets/
 *.jsonl
 *.pcap
@@ -35,6 +36,7 @@ ultimatetest/
 picture/
 *.docx
 *.png
+!CUSTOM RULE/watcher/icon.png
 *.log
 report*.txt
 points.txt

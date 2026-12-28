@@ -42,6 +42,11 @@ from app.semantic_validator import validate_structure, validate_against_context
 logger = logging.getLogger(__name__)
 _shared_client: AsyncGroq | None = None
 
+NO_API_KEY = (
+    "The AI rule wizard needs a Groq API key. Add GROQ_API_KEY to CUSTOM RULE/.env and restart, "
+    "or write the rule as YAML, which needs no key."
+)
+
 
 def create_client(api_key: str, timeout_s: float) -> AsyncGroq:
     return AsyncGroq(api_key=api_key, timeout=timeout_s)
@@ -226,6 +231,8 @@ async def parse_rule(
     shared across requests.
     """
     settings = get_settings()
+    if not settings.groq_api_key:
+        return ParseRuleResult(success=False, error=NO_API_KEY)
     budget = CallBudget(remaining=settings.max_llm_calls_per_request)
     overall_start = time.monotonic()
     model = settings.primary_model

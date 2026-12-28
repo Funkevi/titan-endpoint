@@ -146,6 +146,15 @@ public static class PreflightService
         }
     }
 
+    /// <summary>True when Npcap's driver and DLL are both present. TITAN cannot ship Npcap (its
+    /// licence forbids that), so on a PC without it only the Network sensor is left out.</summary>
+    public static bool IsNpcapInstalled(string? system32 = null)
+    {
+        system32 ??= Environment.GetFolderPath(Environment.SpecialFolder.System);
+        return File.Exists(Path.Combine(system32, "drivers", "npcap.sys")) &&
+               File.Exists(Path.Combine(system32, "Npcap", "wpcap.dll"));
+    }
+
     private static PreflightCheck CheckNpcap()
     {
         // Real, checkable facts: the driver file and the Packet.dll/wpcap.dll runtime shipped by
@@ -165,11 +174,11 @@ public static class PreflightService
         {
             Name = "Npcap driver/runtime",
             Passed = passed,
-            Severity = PreflightSeverity.Blocking,
+            Severity = PreflightSeverity.Warning, // Start All skips Network and starts everything else
             Detail = passed
                 ? $"Found {driverPath} and {wpcapPath}."
                 : $"Missing: {(driverPresent ? "" : driverPath + " ")}{(dllPresent ? "" : wpcapPath)}. " +
-                  "Network endpoint requires Npcap (https://npcap.com) to be installed."
+                  "The Network sensor will be skipped until Npcap (https://npcap.com) is installed."
         };
     }
 

@@ -3,6 +3,7 @@ using System.Diagnostics;
 using TitanEndpoint.Core.Config;
 using TitanEndpoint.Core.Diagnostics;
 using TitanEndpoint.Core.Manifest;
+using TitanEndpoint.Core.Preflight;
 
 namespace TitanEndpoint.Core.ProcessControl;
 
@@ -129,6 +130,12 @@ public sealed class EndpointProcessController
         {
             if (DetectRunning() is not null)
                 return (false, $"{_definition.DisplayName} is already running.");
+
+            // titan.exe links against wpcap.dll, so without Npcap Windows would only show a
+            // "wpcap.dll was not found" error box. Say what to do instead.
+            if (_definition.Id == EndpointId.Network && !PreflightService.IsNpcapInstalled())
+                return (false, "Network needs Npcap. Install it from https://npcap.com with " +
+                               "\"WinPcap API-compatible Mode\" ticked, then start Network again.");
 
             var exePath = _definition.ResolveExePath();
             if (!File.Exists(exePath))
